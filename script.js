@@ -1,0 +1,152 @@
+let posts = [];
+let uploads = [];
+let skills = {};
+
+let companyMap = {
+  "Web": ["Google", "Amazon", "Infosys"],
+  "AI": ["OpenAI", "NVIDIA", "Microsoft"],
+  "Data": ["IBM", "Accenture", "Deloitte"],
+  "Machine Learning": ["Tesla", "Meta", "Google"],
+  "Design": ["Adobe", "Figma", "Canva"],
+  "Hackathon": ["Startups", "Tech Labs"]
+};
+
+// NAVIGATION
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+// ADD POST
+function addPost() {
+  let text = document.getElementById("postInput").value;
+  if (!text) return;
+
+  posts.unshift(text);
+  detectSkills(text);
+
+  renderPosts();
+  updateDashboard();
+  analyzeResume();
+
+  document.getElementById("postInput").value = "";
+}
+
+// SHOW POSTS
+function renderPosts() {
+  let feed = document.getElementById("feed");
+  feed.innerHTML = "";
+
+  posts.forEach(p => {
+    let div = document.createElement("div");
+    div.className = "post";
+    div.innerHTML = `💬 ${p}`;
+    feed.appendChild(div);
+  });
+}
+
+// UPLOAD
+function uploadItem() {
+  let title = document.getElementById("title").value;
+  let type = document.getElementById("type").value;
+
+  if (!title) return;
+
+  uploads.push({ title, type });
+  detectSkills(title);
+
+  renderUploads();
+  updateDashboard();
+  analyzeResume();
+
+  document.getElementById("title").value = "";
+}
+
+// SHOW UPLOADS
+function renderUploads() {
+  let container = document.getElementById("uploads");
+  container.innerHTML = "";
+
+  uploads.forEach(item => {
+    let div = document.createElement("div");
+    div.className = "upload-item";
+    div.innerHTML = `${item.type}: ${item.title}`;
+    container.appendChild(div);
+  });
+}
+
+// SKILL DETECTION
+function detectSkills(text) {
+  let keywords = ["AI", "Web", "Data", "Machine Learning", "Design", "Hackathon"];
+
+  keywords.forEach(skill => {
+    if (text.toLowerCase().includes(skill.toLowerCase())) {
+      skills[skill] = (skills[skill] || 0) + 1;
+    }
+  });
+
+  updateSkills();
+}
+
+// UPDATE SKILLS
+function updateSkills() {
+  document.getElementById("skills").innerText =
+    Object.keys(skills).join(", ") || "None";
+}
+
+// DASHBOARD UPDATE
+function updateDashboard() {
+  document.getElementById("totalPosts").innerText = posts.length;
+  document.getElementById("totalUploads").innerText = uploads.length;
+
+  let sorted = Object.entries(skills).sort((a, b) => b[1] - a[1]);
+
+  let topSkill = sorted.length ? sorted[0][0] : "None";
+  document.getElementById("topSkill").innerText = topSkill;
+
+  document.getElementById("activity").innerText =
+    "You're actively building your profile 🚀";
+
+  suggestCompanies(topSkill);
+  suggestImprovements(sorted);
+}
+
+// COMPANY SUGGESTIONS
+function suggestCompanies(skill) {
+  let companies = companyMap[skill] || ["Explore more skills"];
+
+  document.getElementById("companies").innerText =
+    companies.join(", ");
+}
+
+// IMPROVEMENTS
+function suggestImprovements(sortedSkills) {
+  let allSkills = ["AI", "Web", "Data", "Machine Learning", "Design"];
+  
+  let userSkills = sortedSkills.map(s => s[0]);
+
+  let missing = allSkills.filter(skill => !userSkills.includes(skill));
+
+  document.getElementById("improvement").innerText =
+    missing.length
+      ? "Improve: " + missing.join(", ")
+      : "Great profile!";
+}
+
+// RESUME BUILDER
+function analyzeResume() {
+  let sorted = Object.entries(skills).sort((a, b) => b[1] - a[1]);
+
+  let strong = sorted.length ? sorted[0][0] : "None";
+
+  let suggestion = "Add more projects";
+
+  if (strong === "AI") suggestion = "Build ML projects";
+  if (strong === "Web") suggestion = "Build full-stack apps";
+  if (strong === "Data") suggestion = "Work on dashboards";
+
+  document.getElementById("resumeAnalysis").innerHTML =
+    `✅ Strong Skill: <b>${strong}</b><br>
+     📈 Improve: Add diverse skills<br>
+     💡 Suggestion: ${suggestion}`;
+}

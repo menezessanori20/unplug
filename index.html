@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CareerConnect</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<div class="app">
+
+  <div class="header">
+    <h2>⚡ CareerConnect</h2>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="dashboard" class="section active">
+    <h3>📊 Dashboard</h3>
+
+    <div class="card">
+      <p>📌 Total Posts: <span id="totalPosts">0</span></p>
+      <p>📂 Uploads: <span id="totalUploads">0</span></p>
+      <p>🔥 Top Skill: <span id="topSkill">None</span></p>
+    </div>
+
+    <div class="card">
+      <h4>📈 Activity Insight</h4>
+      <p id="activity"></p>
+    </div>
+
+    <div class="card">
+      <h4>🏢 Recommended Companies</h4>
+      <p id="companies"></p>
+    </div>
+
+    <div class="card">
+      <h4>📉 Improvement Areas</h4>
+      <p id="improvement"></p>
+    </div>
+  </div>
+
+  <!-- HOME -->
+  <div id="home" class="section">
+    <h3>🏠 Feed</h3>
+
+    <div class="card">
+      <textarea id="postInput" placeholder="Share your achievement..."></textarea>
+      <button onclick="addPost()">🚀 Post</button>
+    </div>
+
+    <div id="feed"></div>
+  </div>
+
+  <!-- PROFILE -->
+  <div id="profile" class="section">
+    <h3>👤 Profile</h3>
+
+    <div class="card">
+      <p><b>Name:</b> Student</p>
+      <p><b>Skills:</b> <span id="skills"></span></p>
+    </div>
+
+    <div class="card">
+      <h4>🤖 Resume Insights</h4>
+      <p id="resumeAnalysis"></p>
+    </div>
+  </div>
+
+  <!-- UPLOAD -->
+  <div id="upload" class="section">
+    <h3>📂 Upload</h3>
+
+    <div class="card">
+      <input type="text" id="title" placeholder="Title">
+      <select id="type">
+        <option>📁 Project</option>
+        <option>📜 Certificate</option>
+        <option>🏆 Hackathon</option>
+      </select>
+      <button onclick="uploadItem()">⬆ Upload</button>
+    </div>
+
+    <div id="uploads"></div>
+  </div>
+
+  <!-- NOTIFICATIONS -->
+  <div id="notifications" class="section">
+    <h3>🔔 Notifications</h3>
+
+    <div class="card">
+      <p>🚀 Hackathon Live Now</p>
+      <p>👥 Team Invite Received</p>
+      <p>💼 Internship Open</p>
+      <p>📢 New Opportunity Match</p>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <div class="navbar">
+    <button onclick="showSection('dashboard')">📊</button>
+    <button onclick="showSection('home')">🏠</button>
+    <button onclick="showSection('profile')">👤</button>
+    <button onclick="showSection('upload')">📂</button>
+    <button onclick="showSection('notifications')">🔔</button>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

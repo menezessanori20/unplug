@@ -1,0 +1,90 @@
+body {
+  margin: 0;
+  font-family: 'Segoe UI';
+  background: #0f0f0f;
+  color: white;
+}
+
+.app {
+  max-width: 400px;
+  margin: auto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #121212;
+}
+
+.header {
+  background: linear-gradient(90deg, #1f1c2c, #928dab);
+  text-align: center;
+  padding: 15px;
+}
+
+.section {
+  display: none;
+  padding: 15px;
+  flex: 1;
+}
+
+.active {
+  display: block;
+}
+
+.card {
+  background: #1e1e1e;
+  padding: 12px;
+  margin-top: 12px;
+  border-radius: 12px;
+  box-shadow: 0px 4px 15px rgba(0,0,0,0.5);
+}
+
+textarea, input, select {
+  width: 100%;
+  padding: 10px;
+  margin-top: 6px;
+  border-radius: 8px;
+  border: none;
+  background: #2a2a2a;
+  color: white;
+}
+
+button {
+  margin-top: 10px;
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #00c6ff, #0072ff);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.post {
+  background: #1e1e1e;
+  padding: 10px;
+  margin-top: 10px;
+  border-radius: 10px;
+  border-left: 4px solid #00c6ff;
+}
+
+.upload-item {
+  background: #2a2a2a;
+  padding: 10px;
+  margin-top: 10px;
+  border-radius: 10px;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-around;
+  background: #1e1e1e;
+  padding: 10px;
+  border-top: 1px solid #333;
+}
+
+.navbar button {
+  background: none;
+  font-size: 20px;
+  color: white;
+}
