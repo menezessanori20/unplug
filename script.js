@@ -25,7 +25,7 @@ function addPost() {
   let text = document.getElementById("postInput").value;
   if (!text) return;
 
-  posts.unshift(text);
+  posts.unshift({ text, createdAt: new Date() });
   detectSkills(text);
 
   renderPosts();
@@ -40,10 +40,19 @@ function renderPosts() {
   let feed = document.getElementById("feed");
   feed.innerHTML = "";
 
+  if (posts.length === 0) {
+    feed.innerHTML = `<div class="card">No posts yet. Share your first milestone to start building your student brand.</div>`;
+    return;
+  }
+
   posts.forEach(p => {
     let div = document.createElement("div");
     div.className = "post";
-    div.innerHTML = `💬 ${p}`;
+    div.innerHTML = `
+      <strong>Student Update</strong>
+      <p>${escapeHtml(p.text)}</p>
+      <small>${formatTime(p.createdAt)}</small>
+    `;
     feed.appendChild(div);
   });
 }
@@ -55,7 +64,7 @@ function uploadItem() {
 
   if (!title) return;
 
-  uploads.push({ title, type });
+  uploads.unshift({ title, type, createdAt: new Date() });
   detectSkills(title);
 
   renderUploads();
@@ -70,10 +79,15 @@ function renderUploads() {
   let container = document.getElementById("uploads");
   container.innerHTML = "";
 
+  if (uploads.length === 0) {
+    container.innerHTML = `<div class="card">No uploads yet. Add a project or certificate to strengthen your profile.</div>`;
+    return;
+  }
+
   uploads.forEach(item => {
     let div = document.createElement("div");
     div.className = "upload-item";
-    div.innerHTML = `${item.type}: ${item.title}`;
+    div.innerHTML = `<strong>${item.type}</strong><br>${escapeHtml(item.title)}<br><small>${formatTime(item.createdAt)}</small>`;
     container.appendChild(div);
   });
 }
@@ -152,6 +166,20 @@ function analyzeResume() {
     `✅ Strong Skill: <b>${strong}</b><br>
      📈 Improve: Add diverse skills<br>
      💡 Suggestion: ${suggestion}`;
+}
+
+function formatTime(dateValue) {
+  if (!dateValue) return "Just now";
+  return new Date(dateValue).toLocaleString([], { dateStyle: "medium", timeStyle: "short" });
+}
+
+function escapeHtml(text) {
+  return text
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
 }
 
 // Initial dashboard content and active navigation state

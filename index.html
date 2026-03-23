@@ -13,17 +13,26 @@
 <body>
 <div class="app">
 
-  <div class="header">
-    <div class="brand-row">
-      <p class="eyebrow">Career Growth Platform</p>
-      <h2>⚡ CareerConnect</h2>
+  <div class="topbar">
+    <div class="brand-block">
+      <div class="logo-dot">C</div>
+      <div class="brand-text">
+        <h1>CareerConnect</h1>
+        <p>Student network for projects and growth</p>
+      </div>
     </div>
-    <p class="subtitle">Track progress, showcase work, and discover better opportunities.</p>
+    <div class="topbar-actions">
+      <input type="text" placeholder="Search students, projects, hackathons..." aria-label="Search">
+      <button class="ghost-btn" type="button">✨ AI Coach</button>
+    </div>
   </div>
 
   <!-- DASHBOARD -->
   <div id="dashboard" class="section active">
-    <h3>📊 Dashboard</h3>
+    <div class="section-head">
+      <h3>📊 Dashboard</h3>
+      <p>See your growth, skill momentum, and opportunities in one place.</p>
+    </div>
 
     <div class="card stats-card">
       <h4>Performance Snapshot</h4>
@@ -50,7 +59,10 @@
 
   <!-- HOME -->
   <div id="home" class="section">
-    <h3>🏠 Feed</h3>
+    <div class="section-head">
+      <h3>🏠 Feed</h3>
+      <p>Share milestones, projects, and progress with your student community.</p>
+    </div>
 
     <div class="card">
       <label for="postInput">Share an update</label>
@@ -63,7 +75,10 @@
 
   <!-- PROFILE -->
   <div id="profile" class="section">
-    <h3>👤 Profile</h3>
+    <div class="section-head">
+      <h3>👤 Profile</h3>
+      <p>Your learning identity, highlighted by real work and real skills.</p>
+    </div>
 
     <div class="card">
       <p><b>Name:</b> Student</p>
@@ -78,7 +93,10 @@
 
   <!-- UPLOAD -->
   <div id="upload" class="section">
-    <h3>📂 Upload</h3>
+    <div class="section-head">
+      <h3>📂 Upload</h3>
+      <p>Add projects, certificates, and hackathon work to build credibility.</p>
+    </div>
 
     <div class="card">
       <label for="title">Title</label>
@@ -97,13 +115,16 @@
 
   <!-- NOTIFICATIONS -->
   <div id="notifications" class="section">
-    <h3>🔔 Notifications</h3>
+    <div class="section-head">
+      <h3>🔔 Notifications</h3>
+      <p>Stay updated with internships, team invites, and opportunity alerts.</p>
+    </div>
 
-    <div class="card">
-      <p>🚀 Hackathon Live Now</p>
-      <p>👥 Team Invite Received</p>
-      <p>💼 Internship Open</p>
-      <p>📢 New Opportunity Match</p>
+    <div class="card notification-list">
+      <p><span>🚀</span> Hackathon Live Now</p>
+      <p><span>👥</span> Team Invite Received</p>
+      <p><span>💼</span> Internship Open</p>
+      <p><span>📢</span> New Opportunity Match</p>
     </div>
   </div>
 
