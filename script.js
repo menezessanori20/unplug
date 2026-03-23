@@ -15,6 +15,9 @@ let companyMap = {
 function showSection(id) {
   document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.navbar button').forEach(btn => {
+    btn.classList.toggle('active-nav', btn.dataset.section === id);
+  });
 }
 
 // ADD POST
@@ -150,3 +153,8 @@ function analyzeResume() {
      📈 Improve: Add diverse skills<br>
      💡 Suggestion: ${suggestion}`;
 }
+
+// Initial dashboard content and active navigation state
+updateDashboard();
+analyzeResume();
+showSection("dashboard");

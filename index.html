@@ -2,7 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CareerConnect</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 
@@ -10,14 +14,19 @@
 <div class="app">
 
   <div class="header">
-    <h2>⚡ CareerConnect</h2>
+    <div class="brand-row">
+      <p class="eyebrow">Career Growth Platform</p>
+      <h2>⚡ CareerConnect</h2>
+    </div>
+    <p class="subtitle">Track progress, showcase work, and discover better opportunities.</p>
   </div>
 
   <!-- DASHBOARD -->
   <div id="dashboard" class="section active">
     <h3>📊 Dashboard</h3>
 
-    <div class="card">
+    <div class="card stats-card">
+      <h4>Performance Snapshot</h4>
       <p>📌 Total Posts: <span id="totalPosts">0</span></p>
       <p>📂 Uploads: <span id="totalUploads">0</span></p>
       <p>🔥 Top Skill: <span id="topSkill">None</span></p>
@@ -44,8 +53,9 @@
     <h3>🏠 Feed</h3>
 
     <div class="card">
-      <textarea id="postInput" placeholder="Share your achievement..."></textarea>
-      <button onclick="addPost()">🚀 Post</button>
+      <label for="postInput">Share an update</label>
+      <textarea id="postInput" placeholder="Share your achievement, project milestone, or learning..."></textarea>
+      <button onclick="addPost()">🚀 Publish Post</button>
     </div>
 
     <div id="feed"></div>
@@ -71,13 +81,15 @@
     <h3>📂 Upload</h3>
 
     <div class="card">
-      <input type="text" id="title" placeholder="Title">
+      <label for="title">Title</label>
+      <input type="text" id="title" placeholder="e.g. AI Job Matcher Project">
+      <label for="type">Type</label>
       <select id="type">
         <option>📁 Project</option>
         <option>📜 Certificate</option>
         <option>🏆 Hackathon</option>
       </select>
-      <button onclick="uploadItem()">⬆ Upload</button>
+      <button onclick="uploadItem()">⬆ Upload Item</button>
     </div>
 
     <div id="uploads"></div>
@@ -97,11 +109,11 @@
 
   <!-- NAVBAR -->
   <div class="navbar">
-    <button onclick="showSection('dashboard')">📊</button>
-    <button onclick="showSection('home')">🏠</button>
-    <button onclick="showSection('profile')">👤</button>
-    <button onclick="showSection('upload')">📂</button>
-    <button onclick="showSection('notifications')">🔔</button>
+    <button class="active-nav" data-section="dashboard" onclick="showSection('dashboard')"><span>📊</span><small>Dashboard</small></button>
+    <button data-section="home" onclick="showSection('home')"><span>🏠</span><small>Feed</small></button>
+    <button data-section="profile" onclick="showSection('profile')"><span>👤</span><small>Profile</small></button>
+    <button data-section="upload" onclick="showSection('upload')"><span>📂</span><small>Upload</small></button>
+    <button data-section="notifications" onclick="showSection('notifications')"><span>🔔</span><small>Alerts</small></button>
   </div>
 
 </div>
