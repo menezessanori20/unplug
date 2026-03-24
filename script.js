@@ -122,7 +122,7 @@ function updateDashboard() {
   document.getElementById("topSkill").innerText = topSkill;
 
   document.getElementById("activity").innerText =
-    "You're actively building your profile 🚀";
+    "You are actively building your profile and consistency.";
 
   suggestCompanies(topSkill);
   suggestImprovements(sorted);
@@ -163,9 +163,9 @@ function analyzeResume() {
   if (strong === "Data") suggestion = "Work on dashboards";
 
   document.getElementById("resumeAnalysis").innerHTML =
-    `✅ Strong Skill: <b>${strong}</b><br>
-     📈 Improve: Add diverse skills<br>
-     💡 Suggestion: ${suggestion}`;
+    `<i class="bi bi-check-circle"></i> Strong Skill: <b>${strong}</b><br>
+     <i class="bi bi-graph-up-arrow"></i> Improve: Add diverse skills<br>
+     <i class="bi bi-lightbulb"></i> Suggestion: ${suggestion}`;
 }
 
 function formatTime(dateValue) {

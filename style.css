@@ -84,6 +84,10 @@ body {
   min-width: 0;
 }
 
+.bi {
+  line-height: 1;
+}
+
 .ghost-btn {
   margin-top: 0;
   width: auto;
@@ -92,6 +96,10 @@ body {
   color: var(--brand-dark);
   font-weight: 600;
   padding: 10px 12px;
+}
+
+.ghost-btn .bi {
+  margin-right: 6px;
 }
 
 .section {
@@ -111,6 +119,9 @@ body {
 .section-head h3 {
   margin: 0;
   font-size: 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .section-head p {
@@ -131,18 +142,29 @@ body {
 .card h4 {
   margin: 0 0 10px;
   font-size: 0.97rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .stats-card p {
   margin: 10px 0;
   display: flex;
   justify-content: space-between;
+  align-items: center;
   font-weight: 500;
 }
 
 .stats-card span {
   color: var(--brand-dark);
   font-weight: 700;
+}
+
+.metric-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #374151;
 }
 
 label {
@@ -241,6 +263,16 @@ button:active {
   gap: 8px;
 }
 
+.notification-list p span {
+  width: 22px;
+  height: 22px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #edf5fe;
+  color: var(--brand-dark);
+}
+
 .notification-list p:last-child {
   border-bottom: 0;
 }
@@ -273,7 +305,9 @@ button:active {
 }
 
 .navbar button span {
-  font-size: 18px;
+  font-size: 17px;
+  display: inline-flex;
+  align-items: center;
 }
 
 .navbar button small {
